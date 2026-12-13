@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isperon Projects — Projectmanagement voor bouw en verbouw</title>
+<meta name="description" content="Isperon Projects begeleidt bouw- en verbouwprojecten: projectvoorbereiding, planning en coördinatie, kostenbewaking, bouwbegeleiding en oplevering.">
+<meta property="og:title" content="Isperon Projects — Projectmanagement voor bouw en verbouw">
+<meta property="og:description" content="Van eerste schets tot oplevering: wij bewaken planning, kosten en kwaliteit van uw bouw- of verbouwproject.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isperonprojects.com/">
+<meta name="theme-color" content="#f1ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1ece1'/%3E%3Cpath d='M16 5 L27 11 L27 22 L16 28 L5 22 L5 11 Z M5 11 L16 17 L27 11 M16 17 L16 28' fill='none' stroke='%231b1b1b' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M9 27 Q16 31 25 26' fill='none' stroke='%23c23b22' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f1ece1; --ink:#1b1b1b; --ink-2:#4a4740; --line:rgba(27,27,27,.18);
+  --red:#c23b22;
+  --serif:"Iowan Old Style","Charter","Bitstream Charter",Georgia,serif;
+  --tech:Verdana,Tahoma,"DejaVu Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; color:var(--ink); font-family:var(--serif); font-size:1.0625rem; line-height:1.6;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(27,27,27,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(27,27,27,.055) 1px,transparent 1px),
+    linear-gradient(rgba(27,27,27,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(27,27,27,.025) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,12px 12px,12px 12px;
+}
+[data-zentrale]:empty{display:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.label{font-family:var(--tech);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+h1,h2,h3{font-weight:normal;line-height:1.15;margin:0}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:var(--paper);padding:8px 12px;border:1px solid var(--ink);z-index:10}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* header */
+.top{border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font-weight:normal;font-size:1.2rem;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--tech);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;flex-wrap:wrap}
+nav a{font-family:var(--tech);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--red)}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.7rem);letter-spacing:-.01em;margin:14px 0 22px}
+.mark{position:relative;display:inline-block;white-space:nowrap}
+.mark svg{position:absolute;left:-4%;width:108%;bottom:-.18em;height:.4em;overflow:visible}
+.mark.circle{margin-left:.3em}
+.mark.circle svg{left:-12%;width:124%;top:-22%;height:144%;bottom:auto}
+.mark path,.red path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{font-family:var(--tech);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border:1px solid var(--ink);display:inline-block;background:transparent;transition:background-color .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+.sheet{position:relative;margin:0;border:1px solid var(--ink);padding:10px;background:rgba(241,236,225,.6)}
+.sheet-inner{border:1px solid var(--ink);position:relative;padding:18px 18px 0}
+.sheet-inner::before,.sheet-inner::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--ink)}
+.sheet-inner::before{top:6px;left:6px;border-right:0;border-bottom:0}
+.sheet-inner::after{top:6px;right:6px;border-left:0;border-bottom:0}
+.drawing{display:block;width:100%;height:auto}
+.drawing .f{fill:var(--paper);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+.drawing .w{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.drawing line{stroke:var(--ink);stroke-width:1.3}
+.drawing line.t{stroke-width:.6}
+.drawing line.g{stroke-width:.8;stroke-dasharray:6 4}
+.drawing .dims line{stroke-width:.6}
+.drawing .dims line.x{stroke-dasharray:none;opacity:.7}
+.drawing .dims line.k{stroke-width:1.2}
+.drawing .dl{font-family:var(--tech);font-size:9px;letter-spacing:.08em;fill:var(--ink)}
+.drawing .note{font-family:var(--serif);font-style:italic;font-size:15px;fill:var(--red)}
+.titleblock{display:grid;grid-template-columns:repeat(4,auto);margin:6px -18px 0 auto;width:max-content;max-width:100%;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.titleblock div{padding:6px 12px 7px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.titleblock div:last-child{border-right:0}
+.titleblock .wide{grid-column:span 2}
+.titleblock .full{grid-column:1/-1}
+.titleblock dt{font-family:var(--tech);font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.titleblock dd{margin:0;font-size:.95rem;line-height:1.3}
+.titleblock{border-bottom:0}
+.titleblock > div:nth-last-child(-n+4){border-bottom:0}
+.titleblock .full{border-right:0}
+.titleblock .wide:nth-child(2){border-right:0}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;margin-bottom:48px;align-items:baseline}
+.sec-head .label{border-top:1px solid var(--ink);padding-top:10px}
+.sec-head p{color:var(--ink-2);max-width:40em;margin:16px 0 0}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.svc{padding:28px 28px 30px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);position:relative;min-height:240px}
+.svc .det{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.svc .det i{font-style:normal;font-family:var(--tech);font-size:.7rem;letter-spacing:.06em;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;position:relative}
+.svc h3{margin-bottom:12px}
+.svc p{color:var(--ink-2);font-size:1rem;margin:0}
+.svc.note-cell{display:flex;flex-direction:column;justify-content:flex-end}
+.svc.note-cell p{font-style:italic;color:var(--ink)}
+.svc.note-cell .red-note{font-family:var(--serif);font-style:italic;color:var(--red);font-size:1.1rem}
+
+/* phases */
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;counter-reset:ph}
+.phases::before{content:"";position:absolute;left:0;right:0;top:23px;border-top:1px solid var(--ink)}
+.phases li{position:relative;padding-right:22px}
+.phases .node{width:46px;height:46px;border:1px solid var(--ink);background:var(--paper);display:grid;place-items:center;font-family:var(--tech);font-size:.78rem;letter-spacing:.06em;position:relative;margin-bottom:22px}
+.phases li:last-child .node{border-radius:50%}
+.phases li:last-child .node::after{content:"";position:absolute;inset:-9px;border:2px solid var(--red);border-radius:50%;transform:rotate(-8deg) scale(1.02,.94)}
+.phases .label{display:block;margin-bottom:6px}
+.phases h3{margin-bottom:10px;font-size:1.2rem}
+.phases p{font-size:.97rem;color:var(--ink-2);margin:0}
+.arrow-end{position:absolute;right:-2px;top:17px;width:14px;height:12px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);gap:32px}
+.about-grid .label{border-top:1px solid var(--ink);padding-top:10px;align-self:start}
+.about-grid h2{margin-bottom:22px}
+.principles{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.principles li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:10px}
+.principles span{font-family:var(--tech);font-size:.7rem;letter-spacing:.12em;color:var(--red);padding-top:4px}
+.principles b{font-weight:normal;font-size:1.1rem;display:block}
+.principles em{font-style:normal;color:var(--ink-2);font-size:.97rem}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.contact-grid .label{border-top:1px solid var(--ink);padding-top:10px}
+.card{border:1px solid var(--ink);padding:8px}
+.card dl{margin:0;border:1px solid var(--ink)}
+.card .row{display:grid;grid-template-columns:128px 1fr;border-bottom:1px solid var(--ink)}
+.card .row:last-child{border-bottom:0}
+.card .row:has([data-zentrale]:empty){display:none}
+.card dt{font-family:var(--tech);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);padding:13px 14px;border-right:1px solid var(--ink)}
+.card dd{margin:0;padding:10px 14px;font-size:1rem;overflow-wrap:anywhere}
+.card a{text-decoration-color:var(--red);text-underline-offset:3px}
+
+/* footer */
+footer{border-top:1px solid var(--ink);padding:28px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;font-family:var(--tech);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{border-bottom-color:var(--red);color:var(--ink)}
+footer .links{display:flex;gap:24px;flex-wrap:wrap}
+footer .em{text-transform:none;letter-spacing:.04em}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .sec-head,.about-grid,.contact-grid{grid-template-columns:1fr;gap:18px}
+  .phases{grid-template-columns:1fr;gap:28px;padding-left:0}
+  .phases::before{left:23px;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--ink)}
+  .phases li{display:grid;grid-template-columns:46px 1fr;column-gap:22px;padding-right:0}
+  .phases .node{margin-bottom:0;grid-row:span 3}
+  .arrow-end{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  nav ul{gap:16px}
+  .top .wrap{padding-top:10px;padding-bottom:10px}
+  .sheet-inner{padding:12px 10px 0}
+  .titleblock{margin:6px -10px 0 auto;grid-template-columns:repeat(2,auto);width:auto}
+  .titleblock .wide{grid-column:1/-1}
+  .titleblock > div{border-bottom:1px solid var(--ink)!important;border-right:1px solid var(--ink)!important}
+  .titleblock > div:nth-child(even),.titleblock > .wide{border-right:0!important}
+  .titleblock > div:last-child{border-bottom:0!important}
+  .titleblock > div:nth-last-child(2){border-bottom:0!important}
+  .card .row{grid-template-columns:1fr}
+  .card dt{border-right:0;padding-bottom:0}
+  .card dd{padding-top:4px}
+  .svc{min-height:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Direct naar de inhoud</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Isperon Projects, naar boven">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L28 11 L28 22 L16 29 L4 22 L4 11 Z M4 11 L16 18 L28 11 M16 18 L16 29" fill="none" stroke="#1b1b1b" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span><b>Isperon Projects</b><small>Projectmanagement · bouw</small></span>
+    </a>
+    <nav aria-label="Hoofdnavigatie">
+      <ul>
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#werkwijze">Werkwijze</a></li>
+        <li><a href="#over-ons">Over ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="label">Blad 01 — Overzicht</span>
+        <h1>Bouwen met een <span class="mark">plan<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" filter="url(#rough)"><path d="M2 6 C 25 3, 60 3, 98 5 M10 9 C 40 7, 70 7, 92 8"/></svg></span> dat klopt.</h1>
+        <p class="lead">Isperon Projects begeleidt bouw- en verbouwprojecten van eerste schets tot oplevering. Wij bewaken planning, kosten en kwaliteit, zodat u zich kunt richten op het resultaat.</p>
+        <div class="actions">
+          <a class="btn solid" href="mailto:projecten@isperonprojects.com?subject=Kennismaking%20projectbegeleiding">Bespreek uw project</a>
+          <a class="btn" href="#werkwijze">Onze werkwijze</a>
+        </div>
+      </div>
+
+      <figure class="sheet" aria-label="Isometrische lijntekening van een gebouw met maatvoering en titelhoek">
+        <div class="sheet-inner">
+          <svg class="drawing" viewBox="45 12 610 244" role="img" aria-label="Isometrische schets van een gebouw met aanbouw, maatlijnen en rode aantekeningen">
+            <g class="draw"><line class="g" x1="73.3" y1="182" x2="320.9" y2="39"/><polygon class="f" points="340,-38 530.5,72 473.4,50 282.8,-60"/><polygon class="f" points="530.5,182 416.2,248 416.2,138 473.4,50 530.5,72"/><polygon class="f" points="225.7,138 416.2,248 416.2,138 225.7,28"/><polygon class="f" points="225.7,28 416.2,138 473.4,50 282.8,-60"/><line class="t" x1="240" y1="6" x2="430.5" y2="116"/><line class="t" x1="254.3" y1="-16" x2="444.8" y2="94"/><line class="t" x1="268.6" y1="-38" x2="459.1" y2="72"/><polygon class="w" points="340,177.6 362.9,190.8 362.9,142.4 340,129.2"/><polygon class="w" points="381.9,201.8 404.8,215 404.8,166.6 381.9,153.4"/><polygon class="w" points="340,120.4 362.9,133.6 362.9,116 340,102.8"/><polygon class="w" points="381.9,144.6 404.8,157.8 404.8,140.2 381.9,127"/><polygon class="w" points="252.4,74.2 275.2,87.4 275.2,65.4 252.4,52.2"/><polygon class="w" points="290.5,96.2 313.3,109.4 313.3,87.4 290.5,74.2"/><polygon class="w" points="515.3,164.4 488.6,179.8 488.6,131.4 515.3,116"/><polygon class="w" points="458.1,197.4 431.5,212.8 431.5,164.4 458.1,149"/><polygon class="w" points="482.9,90.7 463.8,101.7 463.8,79.7 482.9,68.7"/><line class="t" x1="351.4" y1="184.2" x2="351.4" y2="135.8"/><line class="t" x1="393.3" y1="208.4" x2="393.3" y2="160"/><line class="t" x1="501.9" y1="172.1" x2="501.9" y2="123.7"/><line class="t" x1="444.8" y1="205.1" x2="444.8" y2="156.7"/><polygon class="f" points="244.7,83 320.9,127 244.7,171 168.5,127"/><polygon class="f" points="168.5,193 244.7,237 244.7,171 168.5,127"/><polygon class="f" points="320.9,193 244.7,237 244.7,171 320.9,127"/><line class="t" x1="244.7" y1="81.9" x2="313.3" y2="121.5"/><line x1="168.5" y1="121.5" x2="244.7" y2="165.5"/><line x1="320.9" y1="121.5" x2="244.7" y2="165.5"/><line x1="168.5" y1="127" x2="168.5" y2="121.5"/><line x1="244.7" y1="171" x2="244.7" y2="165.5"/><line x1="320.9" y1="127" x2="320.9" y2="121.5"/><polygon class="w" points="187.6,204 210.4,217.2 210.4,166.6 187.6,153.4"/><polygon class="w" points="221.9,201.8 237.1,210.6 237.1,184.2 221.9,175.4"/><polygon class="w" points="301.9,182 263.8,204 263.8,177.6 301.9,155.6"/></g><g class="dims"><line class="x" x1="218.1" y1="142.4" x2="107.6" y2="206.2"/><line class="x" x1="408.6" y1="252.4" x2="298.1" y2="316.2"/><line class="d" x1="119" y1="199.6" x2="309.5" y2="309.6"/><line class="x" x1="538.1" y1="186.4" x2="572.4" y2="206.2"/><line class="x" x1="423.8" y1="252.4" x2="458.1" y2="272.2"/><line class="d" x1="561" y1="199.6" x2="446.7" y2="265.6"/><line class="x" x1="538.1" y1="21.4" x2="572.4" y2="41.2"/><line class="d" x1="561" y1="199.6" x2="561" y2="34.6"/><line class="k" x1="115" y1="203.6" x2="123" y2="195.6"/><line class="k" x1="305.5" y1="313.6" x2="313.5" y2="305.6"/><line class="k" x1="557" y1="203.6" x2="565" y2="195.6"/><line class="k" x1="442.7" y1="269.6" x2="450.7" y2="261.6"/><line class="k" x1="557" y1="38.6" x2="565" y2="30.6"/><text class="dl" x="214.3" y="249.6" transform="rotate(30 214.3 254.6)" text-anchor="middle">10 000</text><text class="dl" x="503.9" y="227.6" transform="rotate(-30 503.9 232.6)" text-anchor="middle">6 000</text><text class="dl" x="561" y="112.1" transform="rotate(-90 561 117.1)" text-anchor="middle">7 500</text></g><g class="red" filter="url(#rough)"><path d="M169,180.4 C171,150.4 229,146.4 232,178.4 C235,210.4 177,220.4 168,190.4 C166,180.4 174,166.4 187,160.4"/><path d="M169,168.4 C149,136.4 129,116.4 103,102.4"/><path d="M173,152.4 L170,169.4 L155,162.4"/><path d="M487.4,44 C503.4,24 523.4,20 539.4,22"/><path d="M489.4,30 L485.4,46 L501.4,42"/></g><text class="note" x="97" y="102.4" text-anchor="end">ingang</text><text class="note" x="545" y="24">nok · controle</text>
+          </svg>
+          <dl class="titleblock">
+            <div class="wide"><dt>Project</dt><dd>Isperon Projects</dd></div>
+            <div class="wide"><dt>Onderwerp</dt><dd>Projectbegeleiding</dd></div>
+            <div><dt>Schaal</dt><dd>1:100</dd></div>
+            <div><dt>Blad</dt><dd>A1</dd></div>
+            <div><dt>Aanzicht</dt><dd>Isometrie</dd></div>
+            <div><dt>Status</dt><dd>Ter bespreking</dd></div>
+          </dl>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <section id="diensten" aria-labelledby="diensten-titel">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Blad 02 — Diensten</span>
+        <div>
+          <h2 id="diensten-titel">Wat wij voor u <span class="mark circle">regelen<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" filter="url(#rough)"><path d="M14 8 C 40 -1, 88 0, 96 16 C 102 32, 50 40, 18 35 C -2 31, 0 12, 24 6"/></svg></span></h2>
+          <p>Wij nemen de coördinatie van uw bouwproject geheel of gedeeltelijk uit handen. U kiest zelf voor welke fases u ons inschakelt.</p>
+        </div>
+      </div>
+
+      <div class="services">
+        <article class="svc">
+          <div class="det"><i>D1</i><span class="label">Fase voorbereiding</span></div>
+          <h3>Projectvoorbereiding</h3>
+          <p>Wensen, randvoorwaarden en uitgangspunten helder op papier. Wij helpen bij het opstellen van een programma van eisen, het opvragen en vergelijken van offertes en het voorbereiden van de vergunningsaanvraag, in overleg met uw ontwerper.</p>
+        </article>
+        <article class="svc">
+          <div class="det"><i>D2</i><span class="label">Fase organisatie</span></div>
+          <h3>Planning en coördinatie</h3>
+          <p>Een realistische planning en duidelijke afspraken tussen opdrachtgever, ontwerpers, aannemer en installateurs. Wij stemmen af, bewaken de mijlpalen en signaleren knelpunten voordat ze vertraging opleveren.</p>
+        </article>
+        <article class="svc">
+          <div class="det"><i>D3</i><span class="label">Doorlopend</span></div>
+          <h3>Kostenbewaking</h3>
+          <p>Begroting, budgetbewaking en beoordeling van meer- en minderwerk. Zo weet u op elk moment waar uw project financieel staat en welke keuzes nog open liggen.</p>
+        </article>
+        <article class="svc">
+          <div class="det"><i>D4</i><span class="label">Fase uitvoering</span></div>
+          <h3>Toezicht en bouwbegeleiding</h3>
+          <p>Regelmatige aanwezigheid op de bouwplaats, controle van de uitvoering aan de hand van tekening en bestek, en heldere verslaglegging van bouwvergaderingen en afspraken.</p>
+        </article>
+        <article class="svc">
+          <div class="det"><i>D5</i><span class="label">Fase afronding</span></div>
+          <h3>Oplevering</h3>
+          <p>Vooropname en oplevering met een overzichtelijk opleverrapport. Wij volgen de restpunten op tot ze zijn verholpen en zorgen voor een complete overdracht van documentatie en garanties.</p>
+        </article>
+        <article class="svc note-cell">
+          <span class="red-note">— aantekening</span>
+          <p>Elk project is anders. In een eerste gesprek bepalen we samen welke begeleiding bij uw situatie past.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="werkwijze" aria-labelledby="werkwijze-titel">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Blad 03 — Werkwijze</span>
+        <div>
+          <h2 id="werkwijze-titel">Vijf fases, één lijn</h2>
+          <p>Een bouwproject verloopt overzichtelijker wanneer iedere stap vooraf is doordacht. Zo ziet onze begeleiding er doorgaans uit.</p>
+        </div>
+      </div>
+
+      <ol class="phases">
+        <li>
+          <div class="node">01</div>
+          <span class="label">Kennismaking</span>
+          <h3>Verkennen</h3>
+          <p>Wij bespreken uw plannen, wensen, budget en gewenste termijn, en bepalen samen de rol die wij in het project vervullen.</p>
+        </li>
+        <li>
+          <div class="node">02</div>
+          <span class="label">Voorbereiding</span>
+          <h3>Uitgangspunten vastleggen</h3>
+          <p>Programma van eisen, begroting, offertes en vergunningen: alles wat nodig is voordat er gebouwd wordt.</p>
+        </li>
+        <li>
+          <div class="node">03</div>
+          <span class="label">Planning</span>
+          <h3>Volgorde en afspraken</h3>
+          <p>Een uitvoerbare planning met duidelijke verantwoordelijkheden voor alle betrokken partijen.</p>
+        </li>
+        <li>
+          <div class="node">04</div>
+          <span class="label">Uitvoering</span>
+          <h3>Begeleiden en bewaken</h3>
+          <p>Toezicht op de bouwplaats, bouwvergaderingen en doorlopende bewaking van kosten en kwaliteit.</p>
+        </li>
+        <li>
+          <div class="node">05</div>
+          <span class="label">Oplevering</span>
+          <h3>Controleren en overdragen</h3>
+          <p>Opname, afhandeling van restpunten en overdracht van alle projectdocumenten aan u.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="over-ons" aria-labelledby="over-titel">
+    <div class="wrap about-grid">
+      <span class="label">Blad 04 — Over ons</span>
+      <div>
+        <h2 id="over-titel">De vaste schakel tussen ontwerp en uitvoering</h2>
+        <p>Bij een bouw- of verbouwproject zijn veel partijen betrokken, elk met een eigen taak en belang. Isperon Projects zorgt ervoor dat al die onderdelen in de juiste volgorde en binnen de afgesproken kaders samenkomen.</p>
+        <p>Wij werken in opdracht van u als opdrachtgever en vormen uw aanspreekpunt gedurende het hele traject. Rustig, nauwkeurig en met oog voor wat er op de bouwplaats werkelijk gebeurt.</p>
+      </div>
+      <ul class="principles">
+        <li><span>A</span><div><b>Overzicht</b><em>Planning, kosten en afspraken op één plek, helder vastgelegd.</em></div></li>
+        <li><span>B</span><div><b>Nauwkeurigheid</b><em>Controle aan de hand van tekening, bestek en gemaakte afspraken.</em></div></li>
+        <li><span>C</span><div><b>Duidelijke communicatie</b><em>U weet steeds wat er speelt en welke beslissingen er van u gevraagd worden.</em></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-titel">
+    <div class="wrap contact-grid">
+      <span class="label">Blad 05 — Contact</span>
+      <div>
+        <h2 id="contact-titel">Een project in voorbereiding?</h2>
+        <p style="margin-top:18px;color:var(--ink-2)">Stuur ons een korte beschrijving van uw plannen. Wij nemen zo snel mogelijk contact met u op voor een eerste, vrijblijvend gesprek.</p>
+        <div class="actions"><a class="btn solid" href="mailto:projecten@isperonprojects.com?subject=Vraag%20over%20mijn%20bouwproject">E-mail ons</a></div>
+      </div>
+      <div class="card">
+        <dl>
+          <div class="row"><dt>Bedrijf</dt><dd><span data-zentrale="firma">Isperon Projects</span></dd></div>
+          <div class="row"><dt>Contactpersoon</dt><dd><span data-zentrale="ansprechpartner"></span></dd></div>
+          <div class="row"><dt>Adres</dt><dd><span data-zentrale="adresse"></span></dd></div>
+          <div class="row"><dt>Plaats</dt><dd><span data-zentrale="stadt"></span></dd></div>
+          <div class="row"><dt>Land</dt><dd><span data-zentrale="land"></span></dd></div>
+          <div class="row"><dt>E-mail</dt><dd><a data-zentrale="email" href="mailto:projecten@isperonprojects.com">projecten@isperonprojects.com</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-zentrale="firma">Isperon Projects</span></span>
+    <div class="links">
+      <a class="em" data-zentrale="email" href="mailto:projecten@isperonprojects.com">projecten@isperonprojects.com</a>
+      <a href="/impressum.html">Colofon</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
